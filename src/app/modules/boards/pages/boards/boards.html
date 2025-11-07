@@ -1,0 +1,150 @@
+<app-navbar></app-navbar>
+<body class="flex bg-[#1f1f21] h-screen">
+  <aside class="w-80 border-gray-800 flex flex-col pt-6">
+    <nav class="flex-1 p-4 space-y-2">
+      <!-- Tableros -->
+      <button
+        class="w-full flex items-center gap-3 px-4 py-2.5 rounded-md bg-blue-900/30 text-blue-400 hover:bg-blue-900/40 transition-colors"
+      >
+        <fa-icon [icon]="faBox" class="w-5 h-5"></fa-icon>
+        <span class="font-medium">Tableros</span>
+      </button>
+      <!-- Plantillas -->
+      <button
+        class="w-full flex items-center gap-3 px-4 py-2.5 rounded-md text-gray-400 hover:bg-gray-800 hover:text-white transition-colors"
+      >
+        <fa-icon [icon]="faWaveSquare" class="w-5 h-5"></fa-icon>
+        <span class="font-medium">Plantillas</span>
+      </button>
+      <!-- Inicio -->
+      <button
+        class="w-full flex items-center gap-3 px-4 py-2.5 rounded-md text-gray-400 hover:bg-gray-800 hover:text-white transition-colors"
+      >
+        <fa-icon [icon]="faTrello" class="w-5 h-5"></fa-icon>
+        <span class="font-medium">Inicio</span>
+      </button>
+      <!-- Espacios de trabajo -->
+      <div class="pt-6 border-t border-gray-700">
+        <h3 class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+          Espacios de trabajo
+        </h3>
+        <cdk-accordion>
+          <cdk-accordion-item #accordionMenu="cdkAccordionItem">
+            <button
+              class="w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-md text-gray-300 hover:bg-gray-800 transition-colors cursor-pointer"
+              type="button"
+              (click)="accordionMenu.toggle()"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-8 h-8 rounded bg-pink-600 flex items-center justify-center font-bold text-sm"
+                >
+                  E
+                </div>
+                <span class="font-medium text-sm">Espacio de trabajo de Trello</span>
+              </div>
+              <div
+                class="flex justify-center items-center w-4 h-4 transition-transform duration-200"
+              >
+                <fa-icon [icon]="faChevronDown" class="w-4 h-4"></fa-icon>
+              </div>
+            </button>
+
+            <div [style.display]="accordionMenu.expanded ? '' : 'none'" class="py-2">
+              <a
+                href=""
+                class="px-4 py-2.5 ml-8 text-gray-300 hover:bg-gray-800 transition-colors flex items-center gap-3 text-md rounded-md"
+              >
+                <fa-icon [icon]="faBox" class="w-5 h-5"></fa-icon>
+                <span>Tableros</span>
+              </a>
+
+              <a
+                href=""
+                class="px-4 py-2.5 ml-8 text-gray-300 hover:bg-gray-800 transition-colors flex items-center gap-3 text-md rounded-md"
+              >
+                <fa-icon [icon]="faUsers" class="w-5 h-5"></fa-icon>
+                <span>Miembros</span>
+              </a>
+
+              <a
+                href=""
+                class="px-4 py-2.5 ml-8 text-gray-300 hover:bg-gray-800 transition-colors flex items-center gap-3 text-md rounded-md"
+              >
+                <fa-icon [icon]="faGear" class="w-5 h-5"></fa-icon>
+                <span>Configuracion</span>
+              </a>
+
+              <a
+                href=""
+                class="px-4 py-2.5 ml-8 text-gray-300 hover:bg-gray-800 transition-colors flex items-center gap-3 text-md rounded-md"
+              >
+                <fa-icon [icon]="faCreditCard" class="w-5 h-5"></fa-icon>
+                <span>Facturación</span>
+              </a>
+            </div>
+          </cdk-accordion-item>
+        </cdk-accordion>
+      </div>
+    </nav>
+  </aside>
+  <menu class="flex-1 bg-[#1f1f21] text-white p-10">
+    <!-- Título principal -->
+    <h1 class="text-2xl font-bold mb-8">TUS ESPACIOS DE TRABAJO</h1>
+
+    <!-- Contenedor del espacio de trabajo -->
+    <div class="bg-[#1f1f21] flex flex-col gap-6">
+      <!-- Encabezado del espacio -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-md bg-pink-600 flex items-center justify-center text-xl font-bold"
+          >
+            E
+          </div>
+          <span class="text-lg font-semibold">Espacio de trabajo de Trello</span>
+        </div>
+
+        <!-- Botones de acciones -->
+        <div class="flex gap-3">
+          <button
+            class="flex items-center gap-2 bg-[#2c2c2e] hover:bg-gray-700 px-4 py-2 rounded-md text-gray-300 text-sm transition-colors"
+          >
+            <fa-icon [icon]="faTableCells"></fa-icon>
+            Tableros
+          </button>
+          <button
+            class="flex items-center gap-2 bg-[#2c2c2e] hover:bg-gray-700 px-4 py-2 rounded-md text-gray-300 text-sm transition-colors"
+          >
+            <fa-icon [icon]="faUser"></fa-icon>
+            Miembros
+          </button>
+          <button
+            class="flex items-center gap-2 bg-[#2c2c2e] hover:bg-gray-700 px-4 py-2 rounded-md text-gray-300 text-sm transition-colors"
+          >
+            <fa-icon [icon]="faGear"></fa-icon>
+            Configuración
+          </button>
+        </div>
+      </div>
+
+      <!-- Crear tablero nuevo -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+        <button
+          class="bg-[#2c2c2e] hover:bg-gray-700 border border-black rounded-lg h-48 flex items-center justify-center text-gray-300 text-lg font-medium transition-colors"
+        >
+          Crear un tablero nuevo
+        </button>
+      </div>
+
+      <!-- Ver todos los tableros cerrados -->
+      <div class="mt-6">
+        <button
+          class="bg-[#2c2c2e] hover:bg-gray-700 text-gray-300 px-6 py-2 rounded-md font-medium text-sm transition-colors"
+        >
+          Ver todos los tableros cerrados
+        </button>
+      </div>
+    </div>
+  </menu>
+</body>

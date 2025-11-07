@@ -1,0 +1,11 @@
+<button
+  [disabled]="disabled"
+  [type]="type"
+  [ngClass]="buttonClasses"
+  class="font-medium rounded transition-colors"
+>
+  @if (icon) {
+    <fa-icon [icon]="icon" [class]="iconClasses"></fa-icon>
+  }
+  <ng-content></ng-content>
+</button>

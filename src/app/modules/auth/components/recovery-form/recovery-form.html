@@ -1,0 +1,67 @@
+<h1 class="text-center font-bold py-2 text-gray-700">Recover your password</h1>
+
+<form [formGroup]="form" (ngSubmit)="recovery()" novalidate class="space-y-4">
+  <!-- New Password -->
+  <div>
+    <div class="relative">
+      <input
+        formControlName="newPassword"
+        placeholder="Enter new password"
+        [type]="showPassword ? 'text' : 'password'"
+        class="w-full rounded bg-gray-100 border-gray-300 border-2"
+      />
+      <button
+        type="button"
+        class="p-2 absolute right-2 top-1"
+        (click)="showPassword = !showPassword"
+      >
+        <fa-icon [icon]="showPassword ? faEye : faEyeSlash"></fa-icon>
+      </button>
+    </div>
+    @if (form.controls['newPassword'].touched && form.controls['newPassword'].invalid) {
+    <div>
+      @if (form.controls['newPassword'].hasError('required')) {
+      <p class="font-medium text-red-500 text-xs mt-1 ml-1">This field is mandatory</p>
+      } @if (form.controls['newPassword'].hasError('minlength')) {
+      <p class="font-medium text-red-500 text-xs mt-1 ml-1">Must be at least 6 characters</p>
+      }
+    </div>
+    }
+  </div>
+
+  <!-- Confirm Password -->
+  <div>
+    <div class="relative">
+      <input
+        formControlName="confirmPassword"
+        placeholder="Confirm password"
+        [type]="showConfirmPassword ? 'text' : 'password'"
+        class="w-full rounded bg-gray-100 border-gray-300 border-2"
+      />
+      <button
+        type="button"
+        class="p-2 absolute right-2 top-1"
+        (click)="showConfirmPassword = !showConfirmPassword"
+      >
+        <fa-icon [icon]="showConfirmPassword ? faEye : faEyeSlash"></fa-icon>
+      </button>
+    </div>
+    @if (form.controls['confirmPassword'].touched && form.controls['confirmPassword'].invalid) {
+    <div>
+      @if (form.controls['confirmPassword'].hasError('required')) {
+      <p class="font-medium text-red-500 text-xs mt-1 ml-1">This field is mandatory</p>
+      } @if (form.controls['confirmPassword'].hasError('minlength')) {
+      <p class="font-medium text-red-500 text-xs mt-1 ml-1">Must be at least 6 characters</p>
+      }
+    </div>
+    }
+  </div>
+
+  @if (form.hasError('mismatch') && form.controls['confirmPassword'].touched) {
+  <p class="font-medium text-red-500 text-xs mt-1 ml-1">The passwords are not the same</p>
+  }
+
+  <div>
+    <app-btn type="submit" color="success" [loading]="status === 'loading'"> Recovery </app-btn>
+  </div>
+</form>

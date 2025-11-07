@@ -1,0 +1,218 @@
+<div
+  class="bg-[#282e33] text-white rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col"
+>
+  <!-- Header -->
+  <div class="p-4 border-b border-gray-700">
+    <div class="flex items-start justify-between">
+      <div class="flex items-start gap-3 flex-1">
+        <fa-icon [icon]="faCheckToSlot" class="text-gray-400 text-lg mt-1"></fa-icon>
+        <div class="flex-1">
+          <h2 class="text-xl font-semibold mb-1">{{ todo.title }}</h2>
+          <p class="text-sm text-gray-400">
+            en la lista <span class="underline cursor-pointer">Team Member's Topics</span>
+          </p>
+        </div>
+      </div>
+      <app-btn
+        (click)="close()"
+        type="button"
+        color="icon-only"
+        [icon]="faClose"
+        iconPosition="only"
+      >
+      </app-btn>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="flex-1 overflow-y-auto p-6">
+    <div class="flex gap-6">
+      <!-- Left Column - Main Content -->
+      <div class="flex-1 space-y-6">
+        <!-- Labels Section -->
+        @if (todo.labels && todo.labels.length > 0) {
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <fa-icon [icon]="faTag" class="text-gray-400 text-sm"></fa-icon>
+            <h3 class="text-sm font-semibold">Etiquetas</h3>
+          </div>
+          <div class="flex gap-2 pl-7">
+            @for (label of todo.labels; track label) {
+            <span
+              [class]="
+                'px-3 py-1 rounded text-sm font-medium cursor-pointer hover:opacity-80 ' + label
+              "
+            >
+              {{
+                label === 'bg-yellow-600'
+                  ? 'Discuss'
+                  : label === 'bg-red-600'
+                  ? 'Urgent'
+                  : label === 'bg-green-600'
+                  ? 'Goal'
+                  : 'Label'
+              }}
+            </span>
+            }
+            <app-btn color="ghost" size="sm">+</app-btn>
+          </div>
+        </div>
+        }
+
+        <!-- Description Section -->
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <fa-icon [icon]="faBars" class="text-gray-400 text-sm"></fa-icon>
+            <h3 class="text-sm font-semibold">Descripción</h3>
+          </div>
+          <div class="pl-7">
+            @if (todo.description) {
+            <p class="p-3 bg-[#22272b] rounded text-sm">{{ todo.description }}</p>
+            } @else {
+            <app-btn [fullWidth]="true" color="secondary" size="sm" textAlign="left">
+              Añadir una descripción más detallada...
+            </app-btn>
+            }
+          </div>
+        </div>
+
+        <!-- Activity Section -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <fa-icon [icon]="faBars" class="text-gray-400 text-sm"></fa-icon>
+              <h3 class="text-sm font-semibold">Comentarios y Actividad</h3>
+            </div>
+            <app-btn color="ghost" size="sm" class="underline"> Mostrar detalles </app-btn>
+          </div>
+          <div class="pl-7">
+            <div class="flex gap-3">
+              <div
+                class="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0"
+              >
+                U
+              </div>
+              <input
+                type="text"
+                placeholder="Escribe un comentario..."
+                class="flex-1 p-3 bg-[#22272b] border border-gray-600 rounded text-sm focus:outline-none focus:border-primary-500 transition-colors"
+              />
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="flex gap-2 mt-3 pt-10">
+              <app-btn type="button" (click)="closeWithRta(true)" color="primary">
+                Guardar
+              </app-btn>
+              <app-btn type="button" (click)="closeWithRta(false)" color="ghost">
+                Cancelar
+              </app-btn>
+            </div>
+
+            <!-- Mostrar número de comentarios si existen -->
+            @if (todo.comments && todo.comments > 0) {
+            <div class="mt-3 text-sm text-gray-400">
+              {{ todo.comments }} comentario{{ todo.comments > 1 ? 's' : '' }}
+            </div>
+            }
+          </div>
+        </div>
+
+        <!-- Attachments Section -->
+        @if (todo.attachments && todo.attachments > 0) {
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <fa-icon [icon]="faPaperclip" class="text-gray-400 text-sm"></fa-icon>
+            <h3 class="text-sm font-semibold">Adjuntos</h3>
+          </div>
+          <div class="pl-7 text-sm text-gray-400">
+            {{ todo.attachments }} archivo{{ todo.attachments > 1 ? 's' : '' }} adjunto{{
+              todo.attachments > 1 ? 's' : ''
+            }}
+          </div>
+        </div>
+        }
+      </div>
+
+      <!-- Right Column - Actions -->
+      <div class="w-44 space-y-2">
+        <p class="text-xs font-semibold text-gray-400 mb-3">AGREGAR A LA TARJETA</p>
+
+        <app-btn
+          [fullWidth]="true"
+          color="secondary"
+          size="sm"
+          textAlign="left"
+          [icon]="faUser"
+          
+        >
+          Miembros
+        </app-btn>
+
+        <app-btn [fullWidth]="true" color="secondary" size="sm" textAlign="left" [icon]="faTag">
+          Etiquetas
+        </app-btn>
+
+        <app-btn
+          [fullWidth]="true"
+          color="secondary"
+          size="sm"
+          textAlign="left"
+          [icon]="faCheckSquare"
+        >
+          Checklist
+        </app-btn>
+
+        <app-btn [fullWidth]="true" color="secondary" size="sm" textAlign="left" [icon]="faClock">
+          Fechas
+        </app-btn>
+
+        <app-btn
+          [fullWidth]="true"
+          color="secondary"
+          size="sm"
+          textAlign="left"
+          [icon]="faPaperclip"
+        >
+          Adjunto
+        </app-btn>
+
+        <div class="pt-4">
+          <p class="text-xs font-semibold text-gray-400 mb-3">ACCIONES</p>
+
+          <app-btn
+            [fullWidth]="true"
+            color="secondary"
+            size="sm"
+            textAlign="left"
+            [icon]="faArrowRight"
+          >
+            Mover
+          </app-btn>
+
+          <app-btn
+            [fullWidth]="true"
+            color="secondary"
+            size="sm"
+            textAlign="left"
+            [icon]="faCopy"
+            class="mt-2"
+          >
+            Copiar
+          </app-btn>
+
+          <app-btn
+            [fullWidth]="true"
+            color="secondary"
+            size="sm"
+            textAlign="left"
+            [icon]="faArchive"
+            class="mt-2"
+          >
+            Archivar
+          </app-btn>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

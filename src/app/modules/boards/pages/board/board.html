@@ -1,0 +1,114 @@
+<div class="flex flex-col min-h-screen bg-[#1f1f21]">
+  <app-navbar></app-navbar>
+  <div class="w-full flex-1 bg-[#1f1f21] px-6 pb-6 flex flex-col">
+    <!-- Header del Board -->
+    <div class="flex items-center justify-between py-4">
+      <div class="flex items-center gap-4">
+        <h1 class="text-xl font-bold text-white">Demo Board</h1>
+        <button class="p-2 hover:bg-white/10 rounded transition-colors">
+          <fa-icon [icon]="faStar" class="text-gray-400"></fa-icon>
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded font-medium transition-colors">
+          Compartir
+        </button>
+        <button class="p-2 hover:bg-white/10 rounded transition-colors">
+          <fa-icon [icon]="faBars" class="text-gray-400"></fa-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenedor de columnas con scroll horizontal -->
+    <div class="flex-1 overflow-x-auto overflow-y-hidden">
+      <div class="flex items-start gap-3 h-full pb-4 min-h-0" cdkDropListGroup>
+        <!-- Columnas dinámicas -->
+        @for (column of columns; track column.id) {
+          <div class="rounded-xl bg-[#101204] w-[280px] flex-shrink-0 flex flex-col max-h-full">
+            <!-- Header de la columna -->
+            <div class="flex items-center justify-between px-3 py-3">
+              <h3 class="text-sm font-semibold text-white">{{ column.title }}</h3>
+              <button class="p-1 hover:bg-white/10 rounded transition-colors">
+                <fa-icon [icon]="faEllipsis" class="text-gray-400 text-sm"></fa-icon>
+              </button>
+            </div>
+
+            <!-- Lista de cards con scroll -->
+            <div class="flex-1 overflow-y-auto px-2 pb-2">
+              <div
+                cdkDropList
+                (cdkDropListDropped)="drop($event)"
+                [cdkDropListData]="column.todos"
+                class="space-y-2 min-h-2"
+              >
+                @for (todo of column.todos; track todo.id) {
+                  <div
+                    (click)="openDialog(todo)"  
+                    cdkDrag
+                    class="bg-[#22272b] shadow-sm p-3 rounded-lg cursor-pointer hover:bg-[#2a2f34] transition-all border border-transparent hover:border-gray-600 group"
+                  >
+                    <!-- Etiquetas de color -->
+                    @if (todo.labels && todo.labels.length > 0) {
+                      <div class="flex gap-1 mb-2">
+                        @for (label of todo.labels; track label) {
+                          <span [class]="'h-2 w-10 rounded-full ' + label"></span>
+                        }
+                      </div>
+                    }
+                    
+                    <!-- Título del card -->
+                    <p class="text-sm text-gray-200 mb-2 leading-5">{{ todo.title }}</p>
+                    
+                    <!-- Footer con íconos -->
+                    @if (todo.description || todo.comments || todo.attachments) {
+                      <div class="flex items-center gap-3 text-xs text-gray-400">
+                        @if (todo.description) {
+                          <div class="flex items-center gap-1">
+                            <fa-icon [icon]="faBars" class="text-[10px]"></fa-icon>
+                          </div>
+                        }
+                        @if (todo.comments) {
+                          <div class="flex items-center gap-1">
+                            <fa-icon [icon]="faComment" class="text-[10px]"></fa-icon>
+                            <span>{{ todo.comments }}</span>
+                          </div>
+                        }
+                        @if (todo.attachments) {
+                          <div class="flex items-center gap-1">
+                            <fa-icon [icon]="faPaperclip" class="text-[10px]"></fa-icon>
+                            <span>{{ todo.attachments }}</span>
+                          </div>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Botón agregar tarjeta -->
+            <div class="px-2 pb-2">
+              <button 
+                class="w-full text-left px-3 py-2 text-sm text-gray-400 hover:bg-white/10 rounded-lg transition-colors flex items-center gap-2"
+              >
+                <span>+</span>
+                <span>Añade una tarjeta</span>
+              </button>
+            </div>
+          </div>
+        }
+        
+        <!-- Botón para agregar columna -->
+        <button 
+          (click)="addColumn()"
+          class="rounded-xl bg-white/10 hover:bg-white/20 w-[280px] p-3 flex-shrink-0 h-fit text-white transition-colors"
+        >
+          <span class="text-sm font-medium flex items-center gap-2">
+            <span>+</span>
+            <span>Añade otra lista</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

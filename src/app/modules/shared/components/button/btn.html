@@ -1,0 +1,15 @@
+<button
+  [disabled]="isDisabled"
+  [type]="type"
+  [ngClass]="buttonClasses"
+  class="font-medium rounded transition-colors"
+>
+  @if (loading) {
+    <span>Loading...</span>
+  } @else {
+    @if (icon) {
+      <fa-icon [icon]="icon" [class]="iconClasses"></fa-icon>
+    }
+    <ng-content></ng-content>
+  }
+</button>

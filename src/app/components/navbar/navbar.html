@@ -1,0 +1,524 @@
+<nav class="bg-[#1f1f21] border-gray-700">
+  <div class="flex items-center justify-between px-4 py-2">
+    <!-- Lado izquierdo -->
+    <div class="flex items-center gap-3">
+      <button class="p-2 text-gray-400 hover:bg-gray-700 rounded transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+      </button>
+
+      <button class="flex items-center gap-2 p-2 hover:bg-gray-700 rounded transition-colors">
+        <div class="bg-blue-600 rounded p-1.5">
+          <img class="w-3 h-3" src="/assets/trello/Trello_icon.png" alt="" />
+        </div>
+      </button>
+    </div>
+
+    <!-- Buscador -->
+    <div class="flex-1 justify-end pr-4 pl-50">
+      <div class="relative">
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          placeholder="Buscar"
+          class="w-full bg-[#1f1f21] text-white placeholder-gray-400 rounded px-10 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-gray-600 transition-colors"
+        />
+        <svg
+          class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Lado derecho -->
+    <div class="flex items-center gap-2">
+      <button
+        (click)="onCreate()"
+        class="bg-[#669df1] hover:bg-blue-700 text-white font-medium px-4 py-2 rounded text-sm transition-colors"
+      >
+        Crear
+      </button>
+
+      <button
+        class="p-2 text-gray-400 hover:bg-gray-700 rounded transition-colors relative cursor-pointer"
+        (click)="toggleMega()"
+        cdk-overlay-origin
+        #megaOverlayBody="cdkOverlayOrigin"
+      >
+        <img
+          class="w-5 h-5 brightness-0 invert"
+          src="/assets/icons/megafono.png"
+          alt="Notificaciones"
+        />
+      </button>
+
+      <button
+        class="p-2 text-gray-400 hover:bg-gray-700 rounded transition-colors relative cursor-pointer"
+        (click)="toggleNotiMenu()"
+        cdk-overlay-origin
+        #notiOverlayBody="cdkOverlayOrigin"
+      >
+        <img
+          class="w-5 h-5 brightness-0 invert"
+          src="/assets/icons/campana.png"
+          alt="Notificaciones"
+        />
+      </button>
+
+      <button
+        class="p-2 text-gray-400 hover:bg-gray-700 rounded transition-colors relative cursor-pointer"
+        (click)="toggleBodyMenu()"
+        cdk-overlay-origin
+        #menuOverlayBody="cdkOverlayOrigin"
+      >
+        <img
+          class="w-5 h-5 brightness-0 invert"
+          src="/assets/icons/informacion.png"
+          alt="Notificaciones"
+        />
+      </button>
+
+      <button
+        class="p-2 text-gray-400 hover:bg-gray-700 rounded transition-colors relative cursor-pointer"
+        (click)="toggleMenu()"
+        cdk-overlay-origin
+        #menuOverlay="cdkOverlayOrigin"
+      >
+        <img
+          src="https://img.freepik.com/vector-gratis/ilustracion-joven-sonriente_1308-174669.jpg?semt=ais_hybrid&w=740&q=80"
+          class="w-8 h-8 rounded-full"
+          alt="photo"
+        />
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Overlay de panel -->
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="menuOverlay"
+  [cdkConnectedOverlayOpen]="isOpen"
+  (overlayOutsideClick)="isOpen = !isOpen"
+>
+  <div
+    class="bg-[#2c2c2f] fixed right-0.5 rounded-lg shadow-xl border border-[#2c2c2f] w-76 max-h-[90vh] overflow-y-auto scroll-smooth"
+  >
+    <!-- Sección CUENTA con botón de cerrar en la misma línea -->
+    <div class="px-4 py-4 border-b border-gray-500">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-xs font-semibold text-gray-200 uppercase tracking-wide">CUENTA</h3>
+        <button
+          (click)="closeMenu()"
+          class="p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Información del usuario -->
+      <div class="flex items-center gap-3 mb-3 pt-2">
+        <div class="w-10 h-10 rounded flex items-center justify-center">
+          <img
+            src="https://img.freepik.com/vector-gratis/ilustracion-joven-sonriente_1308-174669.jpg?semt=ais_hybrid&w=740&q=80"
+            class="w-8 h-8 rounded-full"
+            alt="photo"
+          />
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-gray-200">{{ user.name }}</p>
+          <p class="text-xs text-gray-200">{{ user.email }}</p>
+        </div>
+      </div>
+
+      <!-- Botones de cuenta -->
+      <div class="space-y-1">
+        <button
+          class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-gray-700 rounded cursor-pointer"
+        >
+          Cambiar cuentas
+        </button>
+        <button
+          class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-gray-700 rounded cursor-pointer"
+        >
+          Gestionar cuenta
+        </button>
+      </div>
+    </div>
+
+    <!-- Sección TRELLO -->
+    <div class="px-4 py-2 border-b border-gray-500">
+      <h3 class="text-xs px-2 font-semibold text-gray-200 uppercase tracking-wide mb-2 mt-2">
+        TRELLO
+      </h3>
+      <div class="space-y-1">
+        <button
+          class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-[#2c2c2f] rounded cursor-pointer"
+        >
+          Perfil y visibilidad
+        </button>
+        <button
+          class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-[#2c2c2f] rounded cursor-pointer"
+        >
+          Actividad
+        </button>
+        <button
+          class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-[#2c2c2f] rounded cursor-pointer"
+        >
+          Tarjetas
+        </button>
+        <button
+          class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-[#2c2c2f] rounded cursor-pointer"
+        >
+          Ajustes
+        </button>
+
+        <!-- Botón Tema con overlay lateral -->
+        <button
+          class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-[#2c2c2f] rounded flex items-center justify-between cursor-pointer"
+          [class.bg-blue-600]="showThemeSubmenu"
+          (click)="toggleThemeSubmenu()"
+          cdk-overlay-origin
+          #themeOverlay="cdkOverlayOrigin"
+        >
+          <span>Tema</span>
+          <svg class="w-4 h-4 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Crear Espacio de trabajo -->
+    <div class="px-4 py-2 border-b border-gray-500">
+      <button
+        class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-gray-700 rounded flex items-center justify-between cursor-pointer"
+      >
+        <span class="flex items-center gap-2"> Crear Espacio de trabajo </span>
+      </button>
+    </div>
+
+    <div class="px-4 py-2 border-b border-gray-500">
+      <button
+        class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-gray-700 rounded flex items-center justify-between cursor-pointer"
+      >
+        <span>Ayuda</span>
+      </button>
+      <button
+        class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-gray-700 rounded flex items-center justify-between cursor-pointer"
+      >
+        <span>Accesos directos</span>
+      </button>
+    </div>
+    <div class="px-4 py-2">
+      <button
+        class="w-full text-left px-2 py-1.5 text-sm text-gray-200 hover:bg-gray-100 rounded flex items-center justify-between cursor-pointer"
+      >
+        <span>Cerrar cesion</span>
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Overlay de Info -->
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="menuOverlayBody"
+  [cdkConnectedOverlayOpen]="isOpenInfo"
+  (overlayOutsideClick)="isOpenInfo = !isOpenInfo"
+>
+  <div
+    class="fixed top-14 right-0.5 bg-[#2c2c2f] rounded-lg shadow-xl border border-[#2c2c2f] w-96 py-2 z-50"
+  >
+    <div class="py-2 px-4 grid justify-items-center text-center">
+      <div
+        class="w-full px-2 py-1.5 text-sm hover:bg-gray-700 rounded flex flex-col items-center justify-between transition-colors"
+      >
+        <img
+          class="w-80 h-50 mb-3 rounded"
+          src="/assets/imagenes/imagen-informacion.png"
+          alt="Guía de Trello"
+        />
+        <h1 class="text-gray-300 font-bold text-lg text-center">
+          ¿No conoces trello? Consulta nuestra <br />
+          guía
+        </h1>
+        <a
+          class="text-blue-500 py-2 font-semibold underline decoration-2 hover:text-blue-400 transition-colors"
+          href=""
+        >
+          Recibir una nueva sugerencia
+        </a>
+      </div>
+    </div>
+
+    <div class="w-full">
+      <div class="border-t py-1 border-gray-600 w-80 mx-auto"></div>
+
+      <div class="py-2 flex flex-wrap justify-center gap-x-6 gap-y-2 text-gray-300 text-sm px-4">
+        <a href="" class="whitespace-nowrap hover:text-blue-400 transition-colors">Precios</a>
+        <a href="" class="whitespace-nowrap hover:text-blue-400 transition-colors">Aplicaciones</a>
+        <a href="" class="whitespace-nowrap hover:text-blue-400 transition-colors">Blog</a>
+        <a href="" class="whitespace-nowrap hover:text-blue-400 transition-colors">Privacidad</a>
+        <a href="" class="whitespace-nowrap hover:text-blue-400 transition-colors"
+          >Aviso de recopilación de datos</a
+        >
+        <a href="" class="whitespace-nowrap hover:text-blue-400 transition-colors">Más</a>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Overlay de Notificaciones -->
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="notiOverlayBody"
+  [cdkConnectedOverlayOpen]="isOpenNoti"
+  (overlayOutsideClick)="isOpenNoti = !isOpenNoti"
+>
+  <div
+    class="fixed top-14 right-0.5 w-110 bg-[#2c2c2f] text-gray-200 rounded-lg shadow-2xl border border-[#2c2c2f] overflow-hidden z-50"
+  >
+    <!-- Header -->
+    <div class="flex items-center justify-between px-4 py-3 w-max-auto">
+      <h1 class="text-lg font-semibold">Notificaciones</h1>
+
+      <div class="flex items-center gap-2">
+        <span class="text-sm text-gray-400">Mostrar solo no leídos</span>
+
+        <!-- Toggle Switch -->
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            [checked]="showOnlyUnread"
+            (change)="showOnlyUnread = !showOnlyUnread"
+            class="sr-only peer"
+          />
+          <div
+            [class]="
+              showOnlyUnread
+                ? 'w-9 h-5 bg-[#94c748] rounded-full transition-colors relative'
+                : 'w-9 h-5 bg-gray-600 rounded-full transition-colors relative'
+            "
+          >
+            <div class="absolute inset-0 flex items-center justify-between px-1">
+              <svg
+                [class]="
+                  showOnlyUnread
+                    ? 'w-2.5 h-2.5 text-white opacity-100 transition-opacity'
+                    : 'w-2.5 h-2.5 text-white opacity-0 transition-opacity'
+                "
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="4"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+
+              <svg
+                [class]="
+                  !showOnlyUnread
+                    ? 'w-2.5 h-2.5 text-white opacity-100 transition-opacity ml-auto'
+                    : 'w-2.5 h-2.5 text-white opacity-0 transition-opacity ml-auto'
+                "
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="3"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </div>
+
+            <div
+              [class]="
+                showOnlyUnread
+                  ? 'absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform translate-x-4 z-10'
+                  : 'absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform z-10'
+              "
+            ></div>
+          </div>
+        </label>
+
+        <button class="m-0 p-1 hover:bg-gray-700 rounded transition-colors">
+          <svg class="w-5 h-5 text-gray-300" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="19" r="2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="border-t py-1 border-gray-600 w-102 mx-auto"></div>
+    <!-- Empty State -->
+    <div class="flex flex-col items-center justify-center py-12 px-6">
+      <div class="relative mb-6">
+        <div
+          class="w-32 h-32 bg-gradient-to-br from-purple-200 to-blue-200 rounded-full flex items-center justify-center"
+        >
+          <div class="relative">
+            <div class="w-24 h-24 bg-white rounded-full relative overflow-hidden">
+              <div
+                class="absolute -top-2 left-2 w-8 h-12 bg-gray-600 rounded-t-full transform -rotate-12"
+              ></div>
+              <div
+                class="absolute -top-2 right-2 w-8 h-12 bg-gray-600 rounded-t-full transform rotate-12"
+              ></div>
+
+              <div class="absolute top-8 left-1/2 transform -translate-x-1/2">
+                <div class="flex gap-4 mb-2">
+                  <div class="w-3 h-1 bg-gray-700 rounded-full"></div>
+                  <div class="w-3 h-1 bg-gray-700 rounded-full"></div>
+                </div>
+                <div class="w-4 h-3 bg-gray-800 rounded-full mx-auto"></div>
+              </div>
+
+              <div class="absolute bottom-0 left-0 right-0 h-6 bg-blue-400"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute -top-2 -right-2">
+          <svg class="w-6 h-6 text-purple-300" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6 2.3-7.4-6-4.6h7.6z" />
+          </svg>
+        </div>
+        <div class="absolute top-4 -right-4">
+          <svg class="w-4 h-4 text-purple-200" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6 2.3-7.4-6-4.6h7.6z" />
+          </svg>
+        </div>
+      </div>
+
+      <p class="text-gray-400 font-medium text-2xl">No tienes notificaciones sin leer</p>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="themeOverlay"
+  [cdkConnectedOverlayOpen]="showThemeSubmenu"
+  [cdkConnectedOverlayPositions]="[
+    {
+      originX: 'start',
+      originY: 'top',
+      overlayX: 'end',
+      overlayY: 'top',
+      offsetX: -19,
+      offsetY: -90
+    }
+  ]"
+  (backdropClick)="closeThemeSubmenu()"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  [cdkConnectedOverlayBackdropClass]="'cdk-overlay-transparent-backdrop'"
+  (overlayOutsideClick)="showThemeSubmenu = !showThemeSubmenu"
+>
+  <div class="bg-[#2c2c2f] rounded-lg shadow-xl border border-[#2c2c2f] w-72 overflow-hidden">
+    <!-- Header del submenú -->
+    <div class="px-4 py-3 border-b border-gray-600 flex items-center gap-2">
+      <button
+        (click)="closeThemeSubmenu()"
+        class="p-1 hover:bg-[#1f1f21] rounded transition-colors"
+      >
+        <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+      </button>
+      <h3 class="text-sm font-semibold text-gray-200">Tema</h3>
+    </div>
+
+    <!-- Opciones de tema -->
+    <div class="p-2 space-y-1">
+      <button
+        (click)="selectTheme('light')"
+        class="w-full text-left px-3 py-2.5 text-sm text-gray-200 hover:bg-[#1f1f21] rounded cursor-pointer flex items-center gap-3 transition-colors"
+        [class.bg-blue-600]="selectedTheme === 'light'"
+      >
+        <div class="flex items-center justify-center w-10 h-10 bg-[#1f1f21] rounded">
+          <span class="w-6 h-6 bg-white rounded border border-gray-400"></span>
+        </div>
+        <div class="flex-1">
+          <div class="font-medium">Luz</div>
+        </div>
+        @if (selectedTheme === 'light') {
+        <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+        }
+      </button>
+
+      <button
+        (click)="selectTheme('dark')"
+        class="w-full text-left px-3 py-2.5 text-sm text-gray-200 hover:bg-[#1f1f21] rounded cursor-pointer flex items-center gap-3 transition-colors"
+        [class.bg-blue-600]="selectedTheme === 'dark'"
+      >
+        <div class="flex items-center justify-center w-10 h-10 bg-[#1f1f21] rounded">
+          <span class="w-6 h-6 bg-gray-800 rounded border border-gray-600"></span>
+        </div>
+        <div class="flex-1">
+          <div class="font-medium">Oscuro</div>
+        </div>
+        @if (selectedTheme === 'dark') {
+        <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+        }
+      </button>
+
+      <button
+        (click)="selectTheme('system')"
+        class="w-full text-left px-3 py-2.5 text-sm text-gray-200 hover:bg-[#1f1f21] rounded cursor-pointer flex items-center gap-3 transition-colors"
+        [class.bg-blue-600]="selectedTheme === 'system'"
+      >
+        <div class="flex items-center justify-center w-10 h-10 bg-[#1f1f21] rounded">
+          <span
+            class="w-6 h-6 rounded border border-gray-400"
+            style="background: linear-gradient(to right, white 50%, #1f2937 50%)"
+          ></span>
+        </div>
+        <div class="flex-1">
+          <div class="font-medium">Equivalente al sistema</div>
+        </div>
+        @if (selectedTheme === 'system') {
+        <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+        }
+      </button>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,64 @@
+<div class="flex flex-col h-screen">
+  <app-navbar></app-navbar>
+  <div class="w-full grow bg-[#1f1f21] p-6">
+    <h1 class="text-xl text-gray-400 font-semibold italic mb-5">Table</h1>
+    <input class="bg-[#1f1f21] text-gray-400" type="search" [formControl]="input" name="" id="" />
+    <table cdk-table [dataSource]="dataSource" class="w-full text-white">
+      <!-- ID Column -->
+      <ng-container cdkColumnDef="id">
+        <th cdk-header-cell *cdkHeaderCellDef class="text-center p-4 font-bold">ID</th>
+        <td cdk-cell *cdkCellDef="let row" class="p-4 text-center">{{ row.id }}</td>
+        <td cdk-footer-cell *cdkFooterCellDef class="p-4 text-center font-bold">Total</td>
+      </ng-container>
+
+      <!-- Title Column -->
+      <ng-container cdkColumnDef="title">
+        <th cdk-header-cell *cdkHeaderCellDef class="text-center p-4 font-bold">Title</th>
+        <td cdk-cell *cdkCellDef="let row" class="p-4 text-center">{{ row.title }}</td>
+        <td cdk-footer-cell *cdkFooterCellDef class="p-4 text-center font-bold"></td>
+      </ng-container>
+
+      <!-- Price Column -->
+      <ng-container cdkColumnDef="price">
+        <th cdk-header-cell *cdkHeaderCellDef class="text-center p-4 font-bold">Price</th>
+        <td cdk-cell *cdkCellDef="let row" class="p-4 text-center">${{ row.price }}</td>
+        <td cdk-footer-cell *cdkFooterCellDef class="p-4 text-center font-bold">$ {{ total }}</td>
+      </ng-container>
+
+      <!-- Cover Column -->
+      <ng-container cdkColumnDef="cover">
+        <th cdk-header-cell *cdkHeaderCellDef class="text-center p-4 font-bold">Cover</th>
+        <td cdk-cell *cdkCellDef="let row" class="p-4 flex justify-center">
+          <img class="w-20" [src]="row.images[0]" alt="" />
+        </td>
+        <td cdk-footer-cell *cdkFooterCellDef class="p-4 text-center"></td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container cdkColumnDef="actions">
+        <th cdk-header-cell *cdkHeaderCellDef class="text-center p-4 font-bold">Actions</th>
+        <td cdk-cell *cdkCellDef="let row" class="p-4 text-center">
+          <app-btn (click)="update(row)">Update</app-btn>
+        </td>
+        <td cdk-footer-cell *cdkFooterCellDef class="p-4 text-center"></td>
+      </ng-container>
+
+      <!-- Header Row -->
+      <tr cdk-header-row *cdkHeaderRowDef="columns" class="border-b border-gray-600"></tr>
+
+      <!-- Data Rows -->
+      <tr
+        cdk-row
+        *cdkRowDef="let row; columns: columns"
+        class="border-b border-gray-700 hover:bg-gray-800"
+      ></tr>
+
+      <!-- Footer Row -->
+      <tr
+        cdk-footer-row
+        *cdkFooterRowDef="columns"
+        class="border-t-2 border-gray-500 bg-gray-500"
+      ></tr>
+    </table>
+  </div>
+</div>

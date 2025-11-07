@@ -1,0 +1,79 @@
+<h1 class="text-center font-bold py-2 text-gray-700">Log in to Trello</h1>
+
+<form [formGroup]="form" novalidate class="space-y-4" (ngSubmit)="doLogin()">
+  <!-- Campo de Email -->
+  <div>
+    <div class="relative">
+      <input
+        #nameInput
+        formControlName="email"
+        placeholder="Enter email"
+        type="email"
+        class="w-full rounded bg-gray-100 border-gray-300 border-2 p-2 pr-10"
+      />
+      <!-- Botón para enfocar -->
+      <button type="button" class="p-2 absolute right-2 top-1/2 -translate-y-1/2 text-gray-500" (click)="nameInput.focus()">
+        <fa-icon [icon]="faPen"></fa-icon>
+      </button>
+    </div>
+
+    <!-- Validaciones de Email -->
+    @if (form.controls['email'].touched && form.controls['email'].invalid) {
+      <div>
+        @if (form.controls['email'].hasError('required')) {
+          <p class="font-medium text-red-500 text-xs mt-1 ml-1">
+            This field is mandatory
+          </p>
+        }
+        @if (form.controls['email'].hasError('email')) {
+          <p class="font-medium text-red-500 text-xs mt-1 ml-1">
+            This field should be a valid email
+          </p>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Campo de Password -->
+  <div>
+    <div class="relative">
+      <input
+        formControlName="password"
+        placeholder="Enter password"
+        [type]="showPassword ? 'text' : 'password'"
+        class="w-full rounded bg-gray-100 border-gray-300 border-2 p-2 pr-10"
+      />
+      <!-- Botón para mostrar/ocultar contraseña -->
+      <button type="button" class="p-2 absolute right-2 top-1/2 -translate-y-1/2 text-gray-500" (click)="showPassword = !showPassword">
+        <fa-icon [icon]="showPassword ? faEye : faEyeSlash"></fa-icon>
+      </button>
+    </div>
+
+    <!-- Validaciones de Password -->
+    @if (form.controls['password'].touched && form.controls['password'].invalid) {
+      <div>
+        @if (form.controls['password'].hasError('required')) {
+          <p class="font-medium text-red-500 text-xs mt-1 ml-1">
+            This field is mandatory
+          </p>
+        }
+        @if (form.controls['password'].hasError('minlength')) {
+          <p class="font-medium text-red-500 text-xs mt-1 ml-1">
+            This field should be greater than 6 characters
+          </p>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Botón de Login -->
+  <div>
+    <app-btn
+      typeBtn="submit"
+      color="success"
+      [loading]="status === 'loading'"
+    >
+      Login
+    </app-btn>
+  </div>
+</form>
